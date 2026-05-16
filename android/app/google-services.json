@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "523643065732",
+    "project_id": "drovenue-aether",
+    "storage_bucket": "drovenue-aether.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:523643065732:android:7d123231bada05b4b3b9d1",
+        "android_client_info": {
+          "package_name": "com.drovenue.aether.drovenue_aether"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB569e9SdEUCrZELhBbEBcazKOH4Ra3RRI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
