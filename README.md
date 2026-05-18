@@ -16,13 +16,20 @@ A high-concurrency Flutter MMORPG event management app built with GetX and Fireb
 
 ## Firebase Cost Strategy
 
-To handle 10,000 concurrent chat users without runaway Firestore read costs,
-the chat listener uses `limit(50)` so each snapshot delivers at most 50 documents
-regardless of total collection size. Writes are distributed across 10 randomly
-assigned shards using a `shard` field (0–9), preventing a single document from
-becoming a write hotspot under high concurrency. A composite index on
-`(shard, timestamp)` allows efficient range queries per shard if higher message
-throughput is needed in future.
+To handle 10,000 concurrent chat users without excessive Firestore read costs,
+I would minimize real-time listeners rather than relying solely on query limits. 
+Instead of each client listening directly to the full chat collection, I would 
+introduce sharded message collections combined with a fan-out strategy where users 
+subscribe only to a small subset of shards or a buffered message stream.
+
+Additionally, I would batch incoming messages using a write-through layer 
+(e.g., Cloud Functions or a lightweight server) that aggregates and pushes 
+updates at controlled intervals, reducing the frequency of snapshot updates. 
+This prevents 10,000 clients from triggering simultaneous reads on every new message.
+
+For further optimization, I would use time-windowed queries(e.g., last 10–20 seconds of messages) 
+combined with pagination for older data, ensuring that real-time listeners stay lightweight 
+while historical messages are fetched on demand.
 
 ## Running the Project
 
